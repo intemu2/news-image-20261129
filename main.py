@@ -1,43 +1,45 @@
 #!/usr/bin/env python3
-"""Entry point for the make.fun news-image-20261129 entry (v3).
+"""Ship the v3 entry image for make.fun news-image-20261129.
 
-Copies the pre-rendered entry.png (built deterministically by
-build_ni29_v3.py, outside this repo) to the harness output directory.
+The PNG itself is rendered ahead of time by build_ni29_v3.py (deterministic:
+two builds produce byte-identical output). This script only verifies that
+it is a 1024x1024 PNG and copies it into the harness output directory.
 
-Stdlib only. Deterministic: same input bytes produce the same output.
-The v3 entry.png was verified byte-identical across two builds
-(sha256 d4036ead6b408c4696ff640259ed9134ea22be8d9f6dfbeedbd3b8fdd6b2aa8e).
+Standard library only. No network, no clock, no randomness.
 """
 import os
 import shutil
 import struct
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.abspath(__file__))
+EXPECTED = (1024, 1024)
 
 
-def png_size(path):
-    """Read a PNG's pixel dimensions from its IHDR chunk (stdlib only)."""
-    with open(path, "rb") as f:
-        head = f.read(33)
-    if head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
-        raise ValueError("not a PNG file: %s" % path)
-    width, height = struct.unpack(">II", head[16:24])
-    return width, height
+def read_png_dimensions(path):
+    with open(path, "rb") as handle:
+        prefix = handle.read(33)
+    if prefix[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("not a PNG: " + path)
+    if prefix[12:16] != b"IHDR":
+        raise ValueError("not a PNG: " + path)
+    return struct.unpack(">II", prefix[16:24])
 
 
-def main():
-    src = os.path.join(HERE, "entry.png")
-    width, height = png_size(src)
-    if (width, height) != (1024, 1024):
-        raise SystemExit("entry.png must be 1024x1024, got %dx%d" % (width, height))
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    dst = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(src, dst)
-    print("wrote", dst, os.path.getsize(dst), "bytes")
+def run():
+    source = os.path.join(BASE, "entry.png")
+    size = read_png_dimensions(source)
+    if size != EXPECTED:
+        raise SystemExit("entry.png must be 1024x1024, got %dx%d" % size)
+    # v3 image verified byte-identical across two builds before this commit.
+    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(target_dir, exist_ok=True)
+    target = os.path.join(target_dir, "entry.png")
+    shutil.copyfile(source, target)
+    copied = os.path.getsize(target)
+    print("wrote %s (%d bytes)" % (target, copied))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run())
