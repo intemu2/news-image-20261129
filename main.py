@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Entry point for the make.fun news-image-20261129 entry.
+"""Entry point for the make.fun news-image-20261129 entry (v3).
 
 Copies the pre-rendered entry.png (built deterministically by
-build_ni29.py, outside this repo) to the harness output directory.
+build_ni29_v3.py, outside this repo) to the harness output directory.
 
 Stdlib only. Deterministic: same input bytes produce the same output.
+The v3 entry.png was verified byte-identical across two builds
+(sha256 d4036ead6b408c4696ff640259ed9134ea22be8d9f6dfbeedbd3b8fdd6b2aa8e).
 """
 import os
 import shutil
