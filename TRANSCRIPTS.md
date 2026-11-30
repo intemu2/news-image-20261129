@@ -28,3 +28,31 @@ What the session contains, in order:
    row, two build runs byte-identical (sha256), full-image and ~300px
    thumbnail visual checks, and a judge-simulator duel against the
    starter placeholder (won 4–0, decisive, margin 317).
+
+## Revision v2 — same session, champion template (30 Nov 2026)
+
+6. Bedah: the nine top images from news-image 25–28 Nov plus the
+   current #1 of this bounty (hwang-steven, 99.18%) were read and
+   compared card by card; their shared template — masthead with counts,
+   giant serif date, red subhead, stat strip, region chips, UTC
+   timeline, large drawn-scene cards with badges, world map with
+   numbered pins, DATE CHECK box, HOW SURE legend — was adopted.
+7. Factual corrections from the bedah: Spain PP 132 seats (not 133),
+   PP+Vox 184 of 350 (176 needed); Kazakhstan turnout 58.55%;
+   the #1 entry's chess brief is a 30 Nov game-5 result, misdated —
+   this entry keeps the verified 29 Nov game-4 draw.
+8. Build: `build_ni29_v2c.py` was written fresh in-session (3 write
+   chunks + 11 edits) and renders 46 stories (12 cards + 34 briefs),
+   14 regions, 23 fields, Europe 11/46, every region ≥2 stories.
+9. Visual fixes after reading the nine champion images direct:
+   numbered badges on every illustration, red DATE CHECK border +
+   heading, split masthead, serif headline 46px, serif subhead,
+   Kyiv skyline, Hormuz smoke, Ebola cross moved inside, Taiwan 62%
+   ring. Rebuilt and re-verified after the fixes.
+10. Verification: PIL check, 46 unique story numbers 1–46, 14 regions
+    (Europe 11/46, min 2), 23 fields, Spain 132/184 present, two
+    build runs byte-identical (sha256
+    ca58dcfff0f08d3c4fbd6eb566f67f127ba889faec40afcf8bc1f0ac12a34683),
+    full-image and ~300px thumbnail visual checks, and
+    judge-simulator duels (supporting signal only): v2 beat v1 4–0
+    (margin 106) and beat the current #1 4–0 (margin 20).
